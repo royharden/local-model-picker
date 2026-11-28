@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -11,7 +13,8 @@ import { appendRuling, downloadText, importLocalFile, initialState, prepareJsonE
 import { DEFAULT_SELECTION_OPTIONS, RUN_FILE_MAX_BYTES, RunFileSchema, defaultConstraints, readRunFile, recommend } from "../../src/core/index.js";
 import type { RunFile } from "../../src/core/index.js";
 
-const sample = (file = "human-correction.json"): RunFile => RunFileSchema.parse(JSON.parse(readFileSync(new URL(`../../public/samples/${file}`, import.meta.url), "utf8")));
+const sampleDir = resolve(dirname(fileURLToPath(import.meta.url)), "../../public/samples");
+const sample = (file = "human-correction.json"): RunFile => RunFileSchema.parse(JSON.parse(readFileSync(resolve(sampleDir, file), "utf8")));
 const bytes = (value: unknown) => new TextEncoder().encode(JSON.stringify(value));
 function Seed({ run }: { run: RunFile }) {
   const { dispatch } = useViewer();

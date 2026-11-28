@@ -2,13 +2,13 @@
 
 When the mini-eval cannot distinguish installed Ollama models or quants, Local Model Picker says **tied within noise** and selects the faster candidate. It also shows what an **estimate-only** weights-and-free-memory rule would pick, alongside fastest-only and accuracy-only baselines. A tie is failure to distinguish, not proof of equivalent quality.
 
-**Status: construction complete - runtime unverified.** Source, fixtures, test sources, evaluation scripts and the static viewer are constructed. Dependencies have not been installed; type-checks, lint, tests, builds, CLI collection, evaluation, simulation and browser journeys have not run. Static syntax inspection is not runtime validation. Every numeric outcome in [results/results.md](results/results.md) is **pending**, and [results/results.jsonl](results/results.jsonl) is empty. Case study: **not yet measured**. No live comparison or benchmark success is claimed.
+**Status: construction complete; local tests pass.** Source, fixtures, test sources, evaluation scripts and the static viewer are constructed. Dependencies are locked in `package-lock.json`. On 2026-11-28 the type-checks passed and `npm test` passed 276 tests across 22 files in the original checkout (this public snapshot omits the held-out grader fixture and its isolation test; see [FRESH-HISTORY-NOTES.md](FRESH-HISTORY-NOTES.md)). Lint, builds, CLI collection, evaluation, simulation and browser journeys have not run. No generated results are included. Case study: **not yet measured**. No live comparison or benchmark success is claimed.
 
 One TypeScript package contains a browser-safe pure core, a local Node CLI, and a React/Vite file viewer. The viewer loads bundled synthetic samples or imported run files; it does not probe hardware or contact Ollama. There is no database, authentication, server function, upload service, telemetry or required secret. The CLI defaults to synthetic `mock`; `run` is a dry run until `--yes`. Supplying a host does not switch it to live inference.
 
 ## After Dirty Mode closes
 
-All commands below are future activation instructions, not execution receipts. Work in this inner repository, with Node 22 (the `.nvmrc` development target; package engine floor is 20.11). There is no lockfile yet: run `npm install` once, review and retain the resulting `package-lock.json`, then use `npm ci` for subsequent frozen installs. Dependency compatibility is unverified.
+Work in this inner repository, with Node 22 (the `.nvmrc` development target; package engine floor is 20.11). Install with `npm ci` from the committed lockfile.
 
 ```text
 npm run typecheck
@@ -77,7 +77,7 @@ npm run eval -- --confirm-heldout
 
 Without confirmation the script exits before loading held-out data. A nonempty result JSONL blocks repeated scoring. Do not tune graders or labels against misses, erase the execution marker to retry, or silently rerun an interrupted evaluation; arrange a separate documented audit decision. The script writes named misses even if a proposed target is missed. `scripts/sim.ts` is also a standalone synthetic statistics source (`npx tsx scripts/sim.ts` after activation); it is not a model benchmark and has not run.
 
-Read [METHOD](docs/METHOD.md), [LIMITATIONS](docs/LIMITATIONS.md), and the complete [deferred-validation ledger](docs/DEFERRED-VALIDATION.md). [BOLT-HANDOFF.md](BOLT-HANDOFF.md) contains an **inspect and prepare only** prompt for a future static viewer handoff. No remote, push, GitHub import or deployment has been performed or requested by that prompt.
+Read [METHOD](docs/METHOD.md), [LIMITATIONS](docs/LIMITATIONS.md), and the complete [deferred-validation ledger](docs/DEFERRED-VALIDATION.md). [BOLT-HANDOFF.md](BOLT-HANDOFF.md) contains an **inspect and prepare only** prompt for a future static viewer handoff. Source is published on GitHub; no import or deployment has been performed.
 
 ## Licence
 
